@@ -1,6 +1,6 @@
 # ChrisExpert
 
-A lightweight, static portfolio built with [Astro](https://astro.build/).
+A React single-page application (SPA) built with [React](https://react.dev/) and [Vite](https://vite.dev/), deployed on Vercel.
 
 ## Development
 
@@ -16,11 +16,25 @@ npm run build
 npm run preview
 ```
 
-The production site is generated in `dist/`. GitHub Actions builds and deploys the site to GitHub Pages whenever changes are pushed to `main`.
+The production site is generated in `dist/`. Vercel detects Vite automatically and can deploy every push to `main`.
+
+## Stack
+
+- React — interactive component-based UI
+- Vite — fast development server and production bundler
+- CSS — responsive styling, motion and reveal effects
 
 ## Project structure
 
-- `src/pages/index.astro` — homepage and page styles
+- `index.html` — SPA document shell and metadata
+- `src/main.jsx` — React entry point
+- `src/App.jsx` — homepage components and interactions
+- `src/styles.css` — responsive design system and animations
 - `public/favicon.svg` — site icon
-- `astro.config.mjs` — Astro and GitHub Pages configuration
-- `.github/workflows/deploy.yml` — build and deployment workflow
+
+## Vercel settings
+
+- Framework preset: Vite
+- Build command: `npm run build`
+- Output directory: `dist`
+- Install command: `npm install --no-package-lock`
