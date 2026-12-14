@@ -1,0 +1,119 @@
+---
+const year = new Date().getFullYear();
+
+const socials = [
+  { label: 'Instagram', handle: '@m_chris_t', href: 'https://www.instagram.com/m_chris_t/' },
+  { label: 'YouTube', handle: 'ChrisExpert M', href: 'https://www.youtube.com/@chrisexpertM' },
+  { label: 'YouTube', handle: 'ChrisExpert TM', href: 'https://www.youtube.com/@chrisexpertTM' },
+];
+
+const expertise = [
+  { number: '01', title: 'Technology', description: 'Exploring modern technology and turning useful ideas into practical digital experiences.' },
+  { number: '02', title: 'Cybersecurity', description: 'Building security awareness and learning how to make digital systems safer.' },
+  { number: '03', title: 'Software development', description: 'Creating useful software through thoughtful design, clean code and continuous learning.' },
+];
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#090d12" />
+    <meta name="description" content="ChrisExpert — MUCYO Chris Thecla. Technology, cybersecurity and software development." />
+    <title>ChrisExpert — MUCYO Chris Thecla</title>
+    <link rel="icon" type="image/svg+xml" href="/ChrisExpert/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#top" aria-label="ChrisExpert home"><span class="brand-mark">C<span>E</span></span><span>CHRIS<span class="accent">EXPERT</span></span></a>
+      <nav aria-label="Main navigation">
+        <a href="#about">About</a>
+        <a href="#expertise">Expertise</a>
+        <a href="#work">Company</a>
+        <a class="nav-contact" href="#contact">Let's connect <span>↗</span></a>
+      </nav>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="status-dot"></span> TECHNOLOGY · SECURITY · SOFTWARE</p>
+          <h1>Ideas into<br /><span class="outline">digital</span> impact<span class="accent">.</span></h1>
+          <p class="hero-intro">I'm <strong>MUCYO Chris Thecla</strong> — known as ChrisExpert. I explore technology, cybersecurity and software development to create a smarter digital future.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#expertise">Explore my work <span>↘</span></a>
+            <a class="text-link" href="#about">Get to know me <span>↗</span></a>
+          </div>
+        </div>
+        <div class="hero-art" aria-label="ChrisExpert monogram graphic">
+          <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+          <div class="hero-monogram"><span>C</span><span class="accent">E</span></div>
+          <div class="art-caption"><span>INDEPENDENT THINKER</span><span>EST. CHRISEXPERT</span></div>
+          <div class="art-cross cross-one">+</div><div class="art-cross cross-two">+</div>
+        </div>
+        <div class="hero-bottom"><span>BASED IN RWANDA</span><span>SCROLL TO EXPLORE ↓</span><span>01 / 04</span></div>
+      </section>
+
+      <section class="section about" id="about">
+        <div class="section-label"><span>01</span> / ABOUT</div>
+        <div class="about-content">
+          <p class="eyebrow">THE PERSON BEHIND THE BRAND</p>
+          <h2>Curious by nature.<br /><span class="muted">Driven by what’s next.</span></h2>
+          <p class="body-copy">ChrisExpert is the personal brand of MUCYO Chris Thecla. My interests sit at the intersection of technology, digital safety and software creation. I believe learning, sharing knowledge and building practical solutions can make technology more useful for everyone.</p>
+          <a class="underlined-link" href="https://expertsteam.giize.com" target="_blank" rel="noreferrer">Discover ExpertsTeam Technologies <span>↗</span></a>
+        </div>
+      </section>
+
+      <section class="section expertise" id="expertise">
+        <div class="section-label"><span>02</span> / WHAT I EXPLORE</div>
+        <div class="section-heading"><p class="eyebrow">AREAS OF INTEREST</p><h2>Technology with<br /><span class="muted">a purpose.</span></h2></div>
+        <div class="expertise-list">
+          {expertise.map((item) => (
+            <article class="expertise-card">
+              <span class="card-number">{item.number}</span>
+              <div><h3>{item.title}</h3><p>{item.description}</p></div>
+              <span class="card-arrow">↗</span>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section class="company-band" id="work">
+        <div class="company-inner">
+          <div><p class="eyebrow">THE TEAM & THE BIGGER VISION</p><h2>Building forward<br />with <span class="accent">ExpertsTeam.</span></h2></div>
+          <div class="company-side"><p>ExpertsTeam Technologies is the company connected to this work. Visit the company website to learn more about its projects and direction.</p><a class="button button-light" href="https://expertsteam.giize.com" target="_blank" rel="noreferrer">Visit ExpertsTeam <span>↗</span></a></div>
+        </div>
+        <div class="band-decoration">ET<span>.</span></div>
+      </section>
+
+      <section class="section connect" id="contact">
+        <div class="section-label"><span>03</span> / FIND ME ONLINE</div>
+        <div class="connect-main"><p class="eyebrow">LET'S STAY CONNECTED</p><h2>Follow the<br /><span class="muted">journey.</span></h2><p class="body-copy">I share ideas, interests and content around technology and the digital world. Find ChrisExpert on these platforms.</p></div>
+        <div class="social-list">
+          {socials.map((social) => (
+            <a class="social-row" href={social.href} target="_blank" rel="noreferrer"><span>{social.label}</span><strong>{social.handle}</strong><span class="social-arrow">↗</span></a>
+          ))}
+          <a class="social-row company-social" href="https://expertsteam.giize.com" target="_blank" rel="noreferrer"><span>Company</span><strong>ExpertsTeam Technologies</strong><span class="social-arrow">↗</span></a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer"><a class="brand" href="#top"><span class="brand-mark">C<span>E</span></span><span>CHRIS<span class="accent">EXPERT</span></span></a><span>© {year} MUCYO Chris Thecla. Built with purpose.</span><a href="#top">BACK TO TOP ↑</a></footer>
+  </body>
+</html>
+
+<style>
+  :root{--bg:#090d12;--panel:#101820;--text:#f2f5f7;--muted:#89949e;--line:#26313b;--accent:#b6f36a}
+  *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;background:var(--bg);color:var(--text);font-family:Manrope,Arial,sans-serif}a{color:inherit;text-decoration:none}.accent{color:var(--accent)}.muted{color:#74818c}
+  .site-header{height:82px;padding:0 7vw;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff12;position:sticky;top:0;z-index:10;background:#090d12eF;backdrop-filter:blur(16px)}.brand{display:flex;align-items:center;gap:12px;font-size:13px;font-weight:800;letter-spacing:.12em}.brand-mark{width:35px;height:35px;border:1px solid var(--accent);display:grid;place-items:center;font-size:13px;letter-spacing:-.1em;color:var(--text)}.brand-mark span{color:var(--accent)}nav{display:flex;align-items:center;gap:34px;font-size:12px;color:#aab4bd}nav a:hover,.text-link:hover{color:var(--accent)}.nav-contact{border:1px solid #526044;padding:11px 15px;color:var(--text)}.nav-contact span{color:var(--accent);margin-left:12px}
+  .hero{min-height:690px;padding:105px 10vw 28px;position:relative;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;overflow:hidden}.hero:before{content:"";position:absolute;width:600px;height:600px;border-radius:50%;background:#b6f36a08;filter:blur(60px);right:0;top:40px}.hero-copy{position:relative;z-index:1}.eyebrow,.section-label,.hero-bottom,.art-caption,.card-number,.footer>a:last-child{font:10px 'DM Mono',monospace;letter-spacing:.14em;color:#98a5af}.eyebrow{display:flex;align-items:center;gap:10px}.status-dot{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 12px var(--accent)}h1{font-size:clamp(58px,8vw,108px);line-height:.98;letter-spacing:-.075em;margin:28px 0}.outline{color:transparent;-webkit-text-stroke:1px #e8edf0}.hero-intro{max-width:470px;color:#a5b0b9;font-size:14px;line-height:1.9}.hero-intro strong{color:var(--text)}.hero-actions{display:flex;align-items:center;gap:28px;margin-top:34px}.button{display:inline-flex;align-items:center;gap:30px;padding:15px 18px;font-size:11px;font-weight:800}.button-primary{background:var(--accent);color:#10170a}.button-primary span,.button-light span{font-size:17px}.text-link{font-size:11px;color:#c3cbd1}.hero-art{height:430px;display:grid;place-items:center;position:relative}.orbit{position:absolute;border:1px solid #b6f36a28;border-radius:50%;transform:rotate(-28deg)}.orbit-one{width:390px;height:270px}.orbit-two{width:310px;height:410px;transform:rotate(52deg);border-color:#ffffff16}.hero-monogram{font-size:clamp(110px,17vw,220px);font-weight:800;letter-spacing:-.14em;line-height:1;z-index:1;text-shadow:0 20px 70px #000}.hero-monogram span:last-child{font-size:.76em}.art-caption{position:absolute;bottom:15px;left:10%;right:10%;display:flex;justify-content:space-between;font-size:8px}.art-cross{position:absolute;color:var(--accent);font-size:20px}.cross-one{top:45px;right:18%}.cross-two{bottom:70px;left:10%}.hero-bottom{grid-column:1/-1;display:flex;justify-content:space-between;border-top:1px solid var(--line);padding-top:18px;font-size:9px}
+  .section{padding:125px 10vw;display:grid;grid-template-columns:.55fr 1.45fr;gap:35px;border-top:1px solid #ffffff12}.section-label{padding-top:7px}.section-label span{color:var(--accent)}.about-content h2,.section-heading h2,.connect-main h2{font-size:clamp(38px,5vw,66px);letter-spacing:-.065em;line-height:1.08;margin:18px 0 25px}.body-copy{max-width:590px;color:#9ca8b1;font-size:14px;line-height:2}.underlined-link{display:inline-flex;gap:28px;margin-top:25px;padding-bottom:9px;border-bottom:1px solid #6d8056;font-size:12px}.underlined-link span{color:var(--accent)}
+  .expertise{background:#0c1218}.section-heading{grid-column:2}.section-heading h2{margin-top:15px}.expertise-list{grid-column:2}.expertise-card{display:grid;grid-template-columns:55px 1fr 25px;gap:18px;align-items:start;padding:27px 0;border-top:1px solid var(--line)}.expertise-card:last-child{border-bottom:1px solid var(--line)}.card-number{color:var(--accent);padding-top:7px}.expertise-card h3{font-size:20px;margin:0 0 8px;letter-spacing:-.04em}.expertise-card p{margin:0;color:#8e9aa4;font-size:12px;line-height:1.8;max-width:530px}.card-arrow{color:var(--accent)}
+  .company-band{padding:90px 10vw;background:var(--accent);color:#11190b;position:relative;overflow:hidden}.company-inner{position:relative;z-index:1;display:flex;justify-content:space-between;align-items:end;gap:40px}.company-band .eyebrow{color:#4b5b37}.company-band h2{font-size:clamp(42px,6vw,76px);line-height:1;letter-spacing:-.07em;margin:20px 0 0}.company-band .accent{color:#526d35}.company-side{max-width:330px}.company-side p{font-size:13px;line-height:1.9;color:#3f4b31}.button-light{background:#10170a;color:white;margin-top:12px}.band-decoration{position:absolute;right:5%;top:-90px;font-size:300px;font-weight:800;letter-spacing:-.15em;color:#0c190b0c}
+  .connect{padding-bottom:140px}.connect-main{grid-column:2}.connect-main h2{font-size:clamp(52px,7vw,88px)}.social-list{grid-column:2;margin-top:20px}.social-row{display:grid;grid-template-columns:100px 1fr 25px;align-items:center;padding:22px 0;border-top:1px solid var(--line);font-size:12px}.social-row:last-child{border-bottom:1px solid var(--line)}.social-row>span:first-child{color:#8d9aa4;font:10px 'DM Mono',monospace;text-transform:uppercase}.social-row strong{font-size:13px}.social-arrow{color:var(--accent);font-size:18px}.social-row:hover strong{color:var(--accent)}.footer{border-top:1px solid var(--line);padding:28px 7vw;display:flex;align-items:center;justify-content:space-between;gap:20px}.footer>span{font-size:10px;color:#78858f}.footer>a:last-child{font-size:9px}
+  @media(max-width:760px){.site-header{height:70px;padding:0 6vw}nav{gap:14px}nav>a:not(.nav-contact){display:none}.hero{padding:80px 7vw 25px;grid-template-columns:1fr;min-height:auto}.hero-art{height:300px;grid-row:1}.hero-copy{padding-bottom:65px}.hero-monogram{font-size:160px}.orbit-one{width:290px;height:210px}.orbit-two{height:300px;width:230px}.hero-bottom{font-size:8px}.section{padding:85px 7vw;grid-template-columns:1fr;gap:30px}.section-heading,.expertise-list,.connect-main,.social-list{grid-column:1}.section-heading{margin-top:10px}.company-band{padding:75px 7vw}.company-inner{display:block}.company-side{margin-top:35px}.footer{padding:25px 7vw;flex-wrap:wrap}.footer>span{order:3;width:100%}}
+  @media(prefers-reduced-motion:no-preference){.button,.social-row,.underlined-link{transition:transform .2s ease,color .2s ease,background .2s ease}.button:hover{transform:translateY(-3px)}}
+</style>
