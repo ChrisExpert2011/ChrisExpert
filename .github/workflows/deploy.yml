@@ -1,54 +1,93 @@
-name: Deploy to GitHub Pages
+name: Deploy ExpertsTeam project to GitHub Pages
 on:
   push:
     branches: ["main"]
   workflow_dispatch:
-
 permissions:
   contents: read
   pages: write
   id-token: write
-
 concurrency:
   group: pages
   cancel-in-progress: true
-
 jobs:
-  deploy:
+  build-and-deploy:
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+      - name: Set up Node
+        if: hashFiles('package.json') != ''
+        uses: actions/setup-node@v4
         with:
           node-version: 22
-      - uses: actions/configure-pages@v5
-      - name: Build the project
+      - name: Install dependencies and build
+        if: hashFiles('package.json') != ''
         shell: bash
         run: |
-          mkdir -p _site
-          if [ -f package.json ]; then
-            if [ -f package-lock.json ]; then npm ci; else npm install; fi
-            if node -e "const p=require('./package.json');process.exit(p.scripts?.build?0:1)"; then
-              if node -e "const p=require('./package.json');process.exit(p.dependencies?.vite||p.devDependencies?.vite?0:1)"; then
-                npm run build -- --base="/ChrisExpert/"
-              else
-                npm run build
-              fi
-              if [ -d dist ]; then cp -R dist/. _site/
-              elif [ -d build ]; then cp -R build/. _site/
-              elif [ -d out ]; then cp -R out/. _site/
-              else echo "Build completed but no dist, build, or out directory exists."; exit 1; fi
-            else
-              rsync -a --exclude=.git --exclude=.github --exclude=node_modules --exclude=_site . _site/
-            fi
+          set -euo pipefail
+          if [ -f pnpm-lock.yaml ]; then
+            corepack enable; pnpm install --frozen-lockfile || pnpm install
+          elif [ -f yarn.lock ]; then
+            corepack enable; yarn install --immutable || yarn install --frozen-lockfile || yarn install
+          elif [ -f bun.lock ] || [ -f bun.lockb ]; then
+            npm install --global bun; bun install --frozen-lockfile || bun install
           else
-            rsync -a --exclude=.git --exclude=.github --exclude=_site . _site/
+            if [ -f package-lock.json ]; then npm ci || npm install; else npm install; fi
           fi
-      - uses: actions/upload-pages-artifact@v3
+          HAS_BUILD=$(node -e "const p=require('./package.json');process.stdout.write(p.scripts?.build?'build':p.scripts?.generate?'generate':'no')")
+          HAS_VITE=$(node -e "const p=require('./package.json');const d={...p.dependencies,...p.devDependencies};process.stdout.write(d.vite?'yes':'no')")
+          if [ "$HAS_BUILD" = build ]; then
+            if [ "$HAS_VITE" = yes ]; then
+              if [ -f pnpm-lock.yaml ]; then pnpm run build -- --base=/ChrisExpert/
+              elif [ -f yarn.lock ]; then yarn build --base=/ChrisExpert/
+              elif [ -f bun.lock ] || [ -f bun.lockb ]; then bun run build -- --base=/ChrisExpert/
+              else npm run build -- --base=/ChrisExpert/; fi
+            else
+              if [ -f pnpm-lock.yaml ]; then pnpm run build
+              elif [ -f yarn.lock ]; then yarn build
+              elif [ -f bun.lock ] || [ -f bun.lockb ]; then bun run build
+              else npm run build; fi
+            fi
+          elif [ "$HAS_BUILD" = generate ]; then
+            if [ -f pnpm-lock.yaml ]; then pnpm run generate
+            elif [ -f yarn.lock ]; then yarn generate
+            elif [ -f bun.lock ] || [ -f bun.lockb ]; then bun run generate
+            else npm run generate; fi
+          elif [ "$HAS_VITE" = yes ] || [ -f vite.config.js ] || [ -f vite.config.ts ] || [ -f vite.config.mjs ] || [ -f vite.config.mts ]; then
+            npx --yes vite build --base=/ChrisExpert/
+          fi
+      - name: Prepare static site
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p _site
+          OUTPUT_DIR=''
+          for candidate in dist build out public .output/public; do
+            if [ -f "$candidate/index.html" ]; then OUTPUT_DIR="$candidate"; break; fi
+          done
+          if [ -z "$OUTPUT_DIR" ] && [ -d dist ]; then
+            NESTED_INDEX=$(find dist -mindepth 2 -maxdepth 5 -name index.html -print -quit)
+            if [ -n "$NESTED_INDEX" ]; then OUTPUT_DIR=$(dirname "$NESTED_INDEX"); fi
+          fi
+          if [ -n "$OUTPUT_DIR" ]; then
+            cp -R "$OUTPUT_DIR"/. _site/
+          elif [ -f index.html ]; then
+            rsync -a --exclude='.git' --exclude='.github' --exclude='node_modules' --exclude='_site' --exclude='dist' --exclude='build' --exclude='out' . _site/
+          else
+            echo 'No static index.html was produced. Ensure the build generates dist/, build/, or out/ with index.html. Server-rendered applications need a static export.' >&2
+            exit 1
+          fi
+          if [ -f _site/index.html ] && [ ! -f _site/404.html ]; then cp _site/index.html _site/404.html; fi
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v4
         with:
-          path: "_site"
-      - id: deployment
+          path: _site
+      - name: Deploy to GitHub Pages
+        id: deployment
         uses: actions/deploy-pages@v4
