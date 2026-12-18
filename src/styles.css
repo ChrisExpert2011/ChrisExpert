@@ -83,6 +83,8 @@ h1 { margin: 20px 0 24px; font-size: clamp(58px, 8vw, 108px); line-height: .96; 
 .about-aside p { margin: 0; font-size: 13px; line-height: 1.7; font-weight: 800; letter-spacing: .12em; }
 .aside-caption { font: 8px var(--mono); letter-spacing: .12em; color: #87949e; }
 .focus-section { background: #0b1117; }
+.music-section { background: #0b1117; }
+.music-section .body-copy + .body-copy { margin-top: 18px; }
 .focus-heading h2 { margin-bottom: 40px; }
 .expertise-card { display: grid; grid-template-columns: 48px 1fr 70px 20px; gap: 16px; align-items: center; padding: 27px 0; border-top: 1px solid var(--line); transition: padding .25s ease; }
 .expertise-card:last-child { border-bottom: 1px solid var(--line); }

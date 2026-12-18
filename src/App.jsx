@@ -2,8 +2,8 @@ import { useEffect, useState } from 'react';
 
 const socials = [
   { label: 'Instagram', handle: '@m_chris_t', href: 'https://www.instagram.com/m_chris_t/', mark: 'IG' },
-  { label: 'YouTube', handle: 'ChrisExpert M', href: 'https://www.youtube.com/@chrisexpertM', mark: 'YT' },
-  { label: 'YouTube', handle: 'ChrisExpert TM', href: 'https://www.youtube.com/@chrisexpertTM', mark: 'YT' },
+  { label: 'YouTube · Music', handle: '@chrisexpertsmusic', href: 'https://www.youtube.com/@chrisexpertsmusic', mark: 'YM' },
+  { label: 'YouTube · Tech', handle: '@chrisexpertech', href: 'https://www.youtube.com/@chrisexpertech', mark: 'YT' },
 ];
 
 const expertise = [
@@ -16,6 +16,7 @@ const navItems = [
   { label: 'About', href: '#about' },
   { label: 'Focus', href: '#focus' },
   { label: 'Company', href: '#company' },
+  { label: 'Music & Faith', href: '#music' },
   { label: 'Connect', href: '#connect' },
 ];
 
@@ -65,7 +66,7 @@ export default function App() {
     }, { threshold: 0.14 });
     nodes.forEach((node) => observer.observe(node));
 
-    const sections = ['home', 'about', 'focus', 'company', 'connect']
+    const sections = ['home', 'about', 'focus', 'company', 'music', 'connect']
       .map((id) => document.getElementById(id))
       .filter(Boolean);
     const sectionObserver = new IntersectionObserver((entries) => {
@@ -142,7 +143,7 @@ export default function App() {
           <div className="hero-meta">
             <span>BASED IN RWANDA</span>
             <span>SCROLL TO EXPLORE <b>↓</b></span>
-            <span>01 — 04</span>
+            <span>01 — 05</span>
           </div>
         </section>
 
@@ -200,8 +201,24 @@ export default function App() {
           </div>
         </section>
 
+        <section className="section music-section" id="music">
+          <div className="section-index" data-reveal><span>04</span> / MUSIC & FAITH</div>
+          <div className="section-content" data-reveal>
+            <p className="eyebrow">BEYOND THE SCREEN</p>
+            <h2>Sound, purpose<br /><span className="muted">and faith.</span></h2>
+            <p className="body-copy">I'm a musician, pianist and producer. Alongside technology and software, I create music — playing the piano, producing tracks and turning ideas into sound.</p>
+            <p className="body-copy">My life is grounded in faith in Jesus Christ and in God. That faith shapes how I learn, create and connect with people, in music and in every part of the work.</p>
+            <a className="underlined-link" href="https://www.youtube.com/@chrisexpertsmusic" target="_blank" rel="noreferrer">Explore ChrisExpert's Music <Arrow diagonal /></a>
+          </div>
+          <div className="about-aside music-aside" data-reveal>
+            <span className="aside-mark">MP<span>.</span></span>
+            <p>PLAY<br />PRODUCE<br />BELIEVE<span className="lime">.</span></p>
+            <span className="aside-caption">MUSIC WITH PURPOSE</span>
+          </div>
+        </section>
+
         <section className="section connect-section" id="connect">
-          <div className="section-index" data-reveal><span>04</span> / FIND ME ONLINE</div>
+          <div className="section-index" data-reveal><span>05</span> / FIND ME ONLINE</div>
           <div className="section-content">
             <div className="connect-heading" data-reveal>
               <p className="eyebrow">LET'S STAY CONNECTED</p>
