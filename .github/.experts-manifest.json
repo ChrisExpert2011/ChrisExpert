@@ -2,6 +2,7 @@
   "version": 1,
   "files": [
     ".github/workflows/deploy.yml",
+    "AGENTS.md",
     "README.md",
     "index.html",
     "package.json",
