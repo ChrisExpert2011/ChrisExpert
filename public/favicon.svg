@@ -1,1 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="12" fill="#080d12"/><rect x="7" y="7" width="19" height="19" rx="4" fill="#b8f36b"/><text x="16.5" y="21.5" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="800" text-anchor="middle" fill="#10170a">E</text><text x="7" y="53" font-family="Arial, Helvetica, sans-serif" font-size="31" font-weight="800" fill="#f2f5f7">C</text><text x="28" y="53" font-family="Arial, Helvetica, sans-serif" font-size="31" font-weight="800" fill="#b8f36b">E</text><circle cx="54" cy="52" r="4" fill="#b8f36b"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="14" fill="#080d12"/>
+  <rect x="3" y="3" width="58" height="58" rx="11" fill="none" stroke="#b8f36b" stroke-opacity=".38" stroke-width="1.5"/>
+  <path d="M11 20V13a2 2 0 0 1 2-2h7" fill="none" stroke="#b8f36b" stroke-width="2" stroke-linecap="square"/>
+  <path d="M53 44v7a2 2 0 0 1-2 2h-7" fill="none" stroke="#b8f36b" stroke-width="2" stroke-linecap="square"/>
+  <path d="M44 44A17 17 0 1 1 44 20" fill="none" stroke="#f2f5f7" stroke-width="8.5" stroke-linecap="butt"/>
+  <circle cx="47" cy="18.5" r="3.4" fill="#b8f36b"/>
+</svg>
