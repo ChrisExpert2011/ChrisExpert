@@ -1,0 +1,32 @@
+{
+  "name": "DevStudio Kilo Runtime",
+  "image": "mcr.microsoft.com/devcontainers/universal:2",
+  "features": {
+    "ghcr.io/devcontainers/features/node:1": {
+      "version": "22"
+    }
+  },
+  "containerEnv": {
+    "DEVSTUDIO_PROJECT_ID": "dd4ac9ec-dfcc-48d3-9cea-d662c4faa435",
+    "DEVSTUDIO_BOOTSTRAP_URL": "https://expertsteam.us.ci"
+  },
+  "forwardPorts": [
+    4096
+  ],
+  "portsAttributes": {
+    "4096": {
+      "label": "DevStudio Kilo runtime",
+      "visibility": "private",
+      "onAutoForward": "silent"
+    }
+  },
+  "postCreateCommand": "npm install --global @kilocode/cli && kilo --version",
+  "postStartCommand": "bash .devcontainer/codespaces-dd4ac9ec-f1dd54/start-kilo.sh",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "kilocode.Kilo-Code"
+      ]
+    }
+  }
+}
