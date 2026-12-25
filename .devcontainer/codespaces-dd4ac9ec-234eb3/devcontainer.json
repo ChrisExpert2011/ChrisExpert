@@ -1,0 +1,31 @@
+{
+  "name": "DevStudio Headless Expert Agent Runtime",
+  "image": "mcr.microsoft.com/devcontainers/universal:2",
+  "features": {
+    "ghcr.io/devcontainers/features/node:1": {
+      "version": "22"
+    }
+  },
+  "containerEnv": {
+    "DEVSTUDIO_PROJECT_ID": "dd4ac9ec-dfcc-48d3-9cea-d662c4faa435",
+    "DEVSTUDIO_BOOTSTRAP_URL": "https://expertsteam.us.ci"
+  },
+  "forwardPorts": [
+    4096,
+    4175
+  ],
+  "portsAttributes": {
+    "4096": {
+      "label": "DevStudio private Expert Agent API",
+      "visibility": "private",
+      "onAutoForward": "silent"
+    },
+    "4175": {
+      "label": "Authenticated DevStudio terminal",
+      "visibility": "public",
+      "onAutoForward": "silent"
+    }
+  },
+  "postCreateCommand": "command -v curl && command -v tar && command -v script && command -v stty",
+  "postStartCommand": "bash .devcontainer/codespaces-dd4ac9ec-234eb3/start-expert-agent.sh"
+}
